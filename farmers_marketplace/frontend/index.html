@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Farmers Marketplace</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+</head>
+<body>
+  <header>
+    <h1>🌾 Farmers Marketplace</h1>
+    <nav>
+      <a href="#" onclick="showSection('login')">Login</a>
+      <a href="#" onclick="showSection('market')">Market</a>
+      <a href="#" onclick="showSection('post')">Post Produce</a>
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('contact') }}">Contact Us</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+    </nav>
+  </header>
+
+  <main>
+    <section id="login" class="card">
+      <h2>Login</h2>
+      <div class="row">
+        <input id="username" placeholder="Username"/>
+        <input id="password" type="password" placeholder="Password"/>
+        <button onclick="login()">Login</button>
+      </div>
+      <p class="muted">Connecting you to fresh produce</p>
+      <p id="whoami"></p>
+    </section>
+
+    <section id="market" class="card hidden">
+      <h2>Available Produce</h2>
+      <input id="search" placeholder="Search by name..." oninput="renderList()"/>
+      <ul id="produceList"></ul>
+    </section>
+
+    <section id="post" class="card hidden">
+      <h2>Post New Produce (Farmers)</h2>
+      <div class="row">
+        <input id="pname" placeholder="Produce name"/>
+        <input id="pqty" placeholder="Quantity (e.g., 20kg)"/>
+        <input id="pprice" type="number" placeholder="Price"/>
+        <button onclick="postProduce()">Add Produce</button>
+      </div>
+      <p class="muted">After posting, you can upgrade your listing to <strong>Premium</strong> from the Market section.</p>
+    </section>
+    <section id="contact" class="card hidden">
+      <h2>Contact Us</h2>
+      <form action="{{ url_for('contact') }}" method="post">
+        <input name="name" placeholder="Your Name" required/>
+        <input name="email" type="email" placeholder="Your Email" required/>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+  </main>
+
+<footer>
+    <i>@ FARMERS MARKETPLACE 2025</i>
+    <i class="fab fa-facebook"></i>
+    <i class="fab fa-twitter"></i>
+    <i class="fab fa-instagram"></i>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
